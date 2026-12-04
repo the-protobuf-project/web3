@@ -1,4 +1,5 @@
 version: 2
+# Dependabot PRs are not auto-merged; walle routes them to Infra & Devops and a person merges after CI is green.
 updates:
   - package-ecosystem: "gomod"
     directories:
@@ -6,3 +7,12 @@ updates:
       - "/examples"
     schedule:
       interval: "weekly"
+    labels:
+      - "dependencies"
+    groups:
+      gomod-minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
